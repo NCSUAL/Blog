@@ -64,11 +64,54 @@
         <label class="field-text" for="field-label">분야</label>
         <input type="text" id="field-label" name="field-title">
       </div>
+
+      <div class="submit-button">
+        <button id ="blog-submit" class = "submit"> 등록</button>
+      </div>
     </form>
   </div>
 
+
   <script th:inline="none">
   
+    const form =  document.getElementById("blog-submit");
+    form.addEventListener('click', async ()=> {
+      const title = document.getElementById("input-label").value;
+      const field = document.getElementById("field-label").value;
+      const content = JSON.stringify(quill.getContents());
+
+      const body = {
+        field: {
+          fieldName: field
+        },
+        post: {
+           title: title,
+           content: content,
+           author: "LSH"
+        },
+      };
+      try {
+        
+    const response = await fetch('/api/blog', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(body)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.errorDto["errorMessage"]);
+    }
+    alert("DB 올림");
+  } catch (error) {
+    alert(error);
+  }
+
+    });
+
     /* 공통 업로드 함수 */
     async function uploadAndInsert(quill, file){
       const form = new FormData(); form.append('image', file);
@@ -134,5 +177,14 @@
       input.onchange=()=>input.files?.[0]&&uploadAndInsert(quill,input.files[0]);
     });
   </script>
+
+<script th:inline="javascript">
+  const data = [[${blog}]];
+  if(data != null){
+    document.getElementById("input-label").value = data.post.title;
+    document.getElementById("field-label").value = data.field.fieldName;
+    quill.setContents(JSON.parse(data.post.content));
+  }
+</script>
 </body>
 </html>

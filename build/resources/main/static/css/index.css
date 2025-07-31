@@ -23,10 +23,13 @@
     margin: 10px 0px;
     width: 100%;
 }
+.submit-button{
+    display: inline-block;
+}
 .field-title{
     text-align: start;
     margin: 10px 5%;
-    width: 100%;
+    display: inline-block;
 }
 .main-title-text{
     font-size: 20px;
