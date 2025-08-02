@@ -1,6 +1,8 @@
 package com.blog.service;
 
 import java.util.List;
+import java.util.Optional;
+
 import org.springframework.stereotype.Service;
 import com.blog.constant.BlogConstant;
 import com.blog.domain.Blog;
@@ -25,7 +27,10 @@ public class BlogService {
     }
 
     public Blog createBlog(final BlogAmendRequest blogAmendRequest){
-        return blogRepository.save(blogAmendRequest.toEntity());
+        Optional<Blog> blog = blogRepository.findByPost_title(blogAmendRequest.post().title());
+        
+        return blog.map(present -> present.update(blogAmendRequest))
+                .orElseGet(()-> blogRepository.save(blogAmendRequest.toEntity()));
     }
 
     public Blog inquiryBlog(final Long id){

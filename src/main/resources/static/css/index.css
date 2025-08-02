@@ -6,7 +6,7 @@
 .content{
     border: 1px solid black;
     margin: 0px 5%;
-    height: 750px;
+    height: 850px;
     overflow-y: auto;
     box-sizing: border-box;
 }
@@ -50,8 +50,148 @@
   max-width: 100% !important;
   width: 100% !important;
 }
+.ql-editor{
+    height: 600px;
+}
+
 
 #editor{
-    
+    height: 700px;
     background-color: white;
+    overflow-y: scroll;
+}
+
+#editor::-webkit-scrollbar{
+    width: 10px;
+}
+
+#editor::-webkit-scrollbar-thumb{
+    background-color: #2f3542;
+    border-radius: 10px;
+    background-clip: padding-box;
+    border: 2px solid transparent;
+}
+
+#editor::-webkit-scrollbar-track{
+    background-color: grey;
+    border-radius: 10px;
+    box-shadow: inset 0px 0px 5px white;
+}
+
+
+/* 코드 블록 IntelliJ 스타일 하이라이팅 */
+.ql-syntax {
+    width: 80%;
+    max-width: 100%;
+    display: block;
+    text-align: left;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: 'JetBrains Mono', 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-x: auto;
+    background-color: #2b2b2b !important;
+    color: #a9b7c6 !important;
+    border: 1px solid #3c3f41;
+}
+
+/* Java 키워드 (public, private, static, final, class, interface 등) */
+.ql-syntax .hljs-keyword {
+    color: #cc7832 !important; /* 주황색 */
+    font-weight: bold;
+}
+
+/* 기본 타입 (int, String, boolean 등) */
+.ql-syntax .hljs-type,
+.ql-syntax .hljs-built_in {
+    color: #cc7832 !important; /* 주황색 */
+    font-weight: bold;
+}
+
+/* 클래스명, 인터페이스명 */
+.ql-syntax .hljs-title,
+.ql-syntax .hljs-class .hljs-title {
+    color: #ffc66d !important; /* 연한 주황색 */
+    font-weight: normal;
+}
+
+/* 주석 (// 및 /* */) */
+.ql-syntax .hljs-comment {
+    color: #808080 !important; /* 회색 */
+    font-style: italic;
+}
+
+/* 문자열 */
+.ql-syntax .hljs-string {
+    color: #6a8759 !important; /* 녹색 */
+}
+
+/* 숫자 */
+.ql-syntax .hljs-number {
+    color: #6897bb !important; /* 파란색 */
+}
+
+/* 어노테이션 (@Override, @Test, @Autowired 등) */
+.ql-syntax .hljs-meta {
+    color: #bbb529 !important; /* 노란색 */
+    font-weight: normal;
+}
+
+/* 메소드명, 함수명 */
+.ql-syntax .hljs-function .hljs-title {
+    color: #ffc66d !important; /* 연한 주황색 */
+    font-weight: normal;
+}
+
+/* 변수명, 필드명 */
+.ql-syntax .hljs-variable,
+.ql-syntax .hljs-name {
+    color: #9876aa !important; /* 보라색 */
+}
+
+/* 정적 필드, 상수 */
+.ql-syntax .hljs-attr {
+    color: #9876aa !important; /* 보라색 */
+    font-weight: bold;
+    font-style: italic;
+}
+
+/* 패키지, 임포트 */
+.ql-syntax .hljs-keyword.hljs-import,
+.ql-syntax .hljs-keyword.hljs-package {
+    color: #cc7832 !important;
+}
+
+/* null, true, false */
+.ql-syntax .hljs-literal {
+    color: #cc7832 !important; /* 주황색 */
+    font-weight: bold;
+}
+
+/* 괄호, 세미콜론 등 */
+.ql-syntax .hljs-punctuation {
+    color: #a9b7c6 !important;
+}
+
+/* 특별한 키워드 (this, super) */
+.ql-syntax .hljs-built_in {
+    color: #cc7832 !important;
+    font-weight: bold;
+}
+
+/* 제네릭 타입 파라미터 <T> */
+.ql-syntax .hljs-params {
+    color: #a9b7c6 !important;
+}
+
+/* 코드 블록 정렬 버튼 추가 */
+.ql-toolbar .ql-align-code::before {
+    content: "⚏";
+    font-size: 16px;
+    color: #666;
+}
+
+.ql-toolbar .ql-align-code:hover::before {
+    color: #000;
 }

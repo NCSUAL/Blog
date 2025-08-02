@@ -15,6 +15,7 @@ import lombok.NoArgsConstructor;
 @Builder
 public class Post {
 
+    @Column(name = "TITLE",unique = true)
     private String title;
 
     @Column(name = "CONTENT", columnDefinition = "TEXT")

@@ -49,6 +49,23 @@
             <button class="ql-bold"></button>
             <button class="ql-italic"></button>
             <button class="ql-code-block"></button>
+            
+  <!-- 코드 정렬 버튼 추가 -->
+  <button class="ql-align-code" title="코드 블록 정렬"></button>
+  
+  <!-- Java 주석 버튼들 -->
+  <button class="ql-java-comment" title="Java 한줄 주석"></button>
+  <button class="ql-java-multiline" title="Java 블록 주석"></button>
+  <button class="ql-java-doc" title="Java 문서 주석"></button>
+  
+            <!-- 코드 테마 선택 -->
+            <select class="ql-code-theme">
+              <option value="vscode-dark" selected>VS Code Dark</option>
+              <option value="intellij">IntelliJ</option>
+              <option value="github">GitHub</option>
+              <option value="monokai">Monokai</option>
+            </select>
+            
             <button class="ql-list" value="ordered"></button>
             <button class="ql-list" value="bullet"></button>
             <button class="ql-align" value=""></button>
@@ -109,8 +126,16 @@
   } catch (error) {
     alert(error);
   }
-
     });
+
+    function alignCodeBlock() {
+    const codeBlocks = document.querySelectorAll('.ql-syntax');
+    codeBlocks.forEach(block => {
+        block.style.margin = '0 auto';
+        block.style.width = '80%'; // 원하는 너비로 설정
+    });
+}
+
 
     /* 공통 업로드 함수 */
     async function uploadAndInsert(quill, file){
@@ -153,6 +178,7 @@
     const quill=new Quill('#editor',{
       theme:'snow',
       modules:{
+        syntax: true,
         toolbar:'#toolbar',
         imageResize:{modules:['Resize','DisplaySize','Toolbar']}
       },
@@ -169,13 +195,8 @@
                 // other camelCase styles for size display
             }
     });
+
   
-    /* 툴바 이미지 버튼 */
-    quill.getModule('toolbar').addHandler('image',()=>{
-      const input=document.createElement('input');
-      input.type='file'; input.accept='image/*'; input.click();
-      input.onchange=()=>input.files?.[0]&&uploadAndInsert(quill,input.files[0]);
-    });
   </script>
 
 <script th:inline="javascript">
