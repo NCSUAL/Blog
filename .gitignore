@@ -25,8 +25,8 @@ bin/
 out/
 !**/src/main/**/out/
 !**/src/test/**/out/
-src/main/resources/application.properties
 omnibus-assets
+src/main/resources/
 
 ### NetBeans ###
 /nbproject/private/
@@ -41,5 +41,4 @@ omnibus-assets
 #### Eclipse ###
 .env
 docker-compose.yml
-application.properties
 settings.local.json
