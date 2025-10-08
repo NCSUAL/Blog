@@ -1,3 +1,22 @@
 {
-    "java.configuration.updateBuildConfiguration": "interactive"
+  // VS Code 전역 텔레메트리 끄기
+  "telemetry.telemetryLevel": "off",
+
+  // Java/RedHat 계열 텔레메트리 끄기
+  "redhat.telemetry.enabled": false,
+  "java.telemetry.enabled": false,
+
+  // Gradle 확장 텔레메트리 끄기
+  "gradle.telemetry.enabled": false,
+
+  // 언어 서버/Gradle 자동 반영
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.import.gradle.wrapper.enabled": true,
+  "java.import.gradle.autoRefresh": true,
+
+  // 언어 서버 모드 및 JDK 지정(경로는 환경에 맞게)
+  "java.server.launchMode": "Standard",
+  "java.configuration.runtimes": [
+    { "name": "JavaSE-17", "path": "/usr/lib/jvm/java-17-openjdk-amd64" }
+  ]
 }
